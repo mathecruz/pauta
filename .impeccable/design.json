@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T11:35:14Z",
+  "title": "Design System: Pauta",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Grafite de base",
+        "canonical": "#16181a",
+        "tonalRamp": [
+          "oklch(15% 0.003 248)",
+          "oklch(26% 0.004 248)",
+          "oklch(38% 0.005 248)",
+          "oklch(49% 0.005 248)",
+          "oklch(61% 0.005 248)",
+          "oklch(72% 0.004 248)",
+          "oklch(84% 0.003 248)",
+          "oklch(95% 0.002 248)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Grafite erguido",
+        "canonical": "#1e2225",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(26% 0.007 240)",
+          "oklch(38% 0.008 240)",
+          "oklch(49% 0.008 240)",
+          "oklch(61% 0.008 240)",
+          "oklch(72% 0.007 240)",
+          "oklch(84% 0.005 240)",
+          "oklch(95% 0.004 240)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Grafite de controle",
+        "canonical": "#282d31",
+        "tonalRamp": [
+          "oklch(15% 0.006 242)",
+          "oklch(26% 0.008 242)",
+          "oklch(38% 0.01 242)",
+          "oklch(49% 0.01 242)",
+          "oklch(61% 0.01 242)",
+          "oklch(72% 0.009 242)",
+          "oklch(84% 0.007 242)",
+          "oklch(95% 0.005 242)"
+        ]
+      },
+      "lifted": {
+        "role": "neutral",
+        "displayName": "Grafite levantado",
+        "canonical": "#30363b",
+        "tonalRamp": [
+          "oklch(15% 0.008 243)",
+          "oklch(26% 0.01 243)",
+          "oklch(38% 0.012 243)",
+          "oklch(49% 0.012 243)",
+          "oklch(61% 0.012 243)",
+          "oklch(72% 0.01 243)",
+          "oklch(84% 0.008 243)",
+          "oklch(95% 0.006 243)"
+        ]
+      },
+      "seam": {
+        "role": "neutral",
+        "displayName": "Emenda",
+        "canonical": "#33383d",
+        "tonalRamp": [
+          "oklch(15% 0.007 248)",
+          "oklch(26% 0.009 248)",
+          "oklch(38% 0.011 248)",
+          "oklch(49% 0.011 248)",
+          "oklch(61% 0.011 248)",
+          "oklch(72% 0.009 248)",
+          "oklch(84% 0.007 248)",
+          "oklch(95% 0.005 248)"
+        ]
+      },
+      "stroke": {
+        "role": "neutral",
+        "displayName": "Traço",
+        "canonical": "#6f7a82",
+        "tonalRamp": [
+          "oklch(15% 0.012 239)",
+          "oklch(26% 0.015 239)",
+          "oklch(38% 0.018 239)",
+          "oklch(49% 0.018 239)",
+          "oklch(61% 0.018 239)",
+          "oklch(72% 0.015 239)",
+          "oklch(84% 0.012 239)",
+          "oklch(95% 0.009 239)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Texto",
+        "canonical": "#e3e6e8",
+        "tonalRamp": [
+          "oklch(15% 0.003 237)",
+          "oklch(26% 0.003 237)",
+          "oklch(38% 0.004 237)",
+          "oklch(49% 0.004 237)",
+          "oklch(61% 0.004 237)",
+          "oklch(72% 0.004 237)",
+          "oklch(84% 0.003 237)",
+          "oklch(95% 0.002 237)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Texto de apoio",
+        "canonical": "#a3acb3",
+        "tonalRamp": [
+          "oklch(15% 0.009 241)",
+          "oklch(26% 0.012 241)",
+          "oklch(38% 0.014 241)",
+          "oklch(49% 0.014 241)",
+          "oklch(61% 0.014 241)",
+          "oklch(72% 0.012 241)",
+          "oklch(84% 0.009 241)",
+          "oklch(95% 0.007 241)"
+        ]
+      },
+      "receded": {
+        "role": "neutral",
+        "displayName": "Texto recuado",
+        "canonical": "#8b959d",
+        "tonalRamp": [
+          "oklch(15% 0.011 242)",
+          "oklch(26% 0.014 242)",
+          "oklch(38% 0.017 242)",
+          "oklch(49% 0.017 242)",
+          "oklch(61% 0.017 242)",
+          "oklch(72% 0.014 242)",
+          "oklch(84% 0.011 242)",
+          "oklch(95% 0.008 242)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Verde-água de ação",
+        "canonical": "#7fd1b9",
+        "tonalRamp": [
+          "oklch(15% 0.056 173)",
+          "oklch(26% 0.072 173)",
+          "oklch(38% 0.088 173)",
+          "oklch(49% 0.088 173)",
+          "oklch(61% 0.088 173)",
+          "oklch(72% 0.075 173)",
+          "oklch(84% 0.058 173)",
+          "oklch(95% 0.042 173)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Verde-água sob o mouse",
+        "canonical": "#9adfcb",
+        "tonalRamp": [
+          "oklch(15% 0.048 174)",
+          "oklch(26% 0.061 174)",
+          "oklch(38% 0.075 174)",
+          "oklch(49% 0.075 174)",
+          "oklch(61% 0.075 174)",
+          "oklch(72% 0.064 174)",
+          "oklch(84% 0.049 174)",
+          "oklch(95% 0.036 174)"
+        ]
+      },
+      "on-action": {
+        "role": "primary",
+        "displayName": "Texto sobre ação",
+        "canonical": "#10201b",
+        "tonalRamp": [
+          "oklch(15% 0.015 172)",
+          "oklch(26% 0.02 172)",
+          "oklch(38% 0.024 172)",
+          "oklch(49% 0.024 172)",
+          "oklch(61% 0.024 172)",
+          "oklch(72% 0.02 172)",
+          "oklch(84% 0.016 172)",
+          "oklch(95% 0.012 172)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Coral de descarte",
+        "canonical": "#f28b82",
+        "tonalRamp": [
+          "oklch(15% 0.081 26)",
+          "oklch(26% 0.104 26)",
+          "oklch(38% 0.127 26)",
+          "oklch(49% 0.127 26)",
+          "oklch(61% 0.127 26)",
+          "oklch(72% 0.108 26)",
+          "oklch(84% 0.083 26)",
+          "oklch(95% 0.061 26)"
+        ]
+      },
+      "on-danger": {
+        "role": "tertiary",
+        "displayName": "Texto sobre descarte",
+        "canonical": "#2a0f0c",
+        "tonalRamp": [
+          "oklch(15% 0.029 28)",
+          "oklch(26% 0.037 28)",
+          "oklch(38% 0.046 28)",
+          "oklch(49% 0.046 28)",
+          "oklch(61% 0.046 28)",
+          "oklch(72% 0.039 28)",
+          "oklch(84% 0.03 28)",
+          "oklch(95% 0.022 28)"
+        ]
+      },
+      "project-1": {
+        "role": "secondary",
+        "displayName": "Projeto 1, laranja",
+        "canonical": "#e6a96b",
+        "tonalRamp": [
+          "oklch(15% 0.068 66)",
+          "oklch(26% 0.087 66)",
+          "oklch(38% 0.107 66)",
+          "oklch(49% 0.107 66)",
+          "oklch(61% 0.107 66)",
+          "oklch(72% 0.09 66)",
+          "oklch(84% 0.07 66)",
+          "oklch(95% 0.051 66)"
+        ]
+      },
+      "project-2": {
+        "role": "secondary",
+        "displayName": "Projeto 2, verde-água",
+        "canonical": "#7fd1b9",
+        "tonalRamp": [
+          "oklch(15% 0.056 173)",
+          "oklch(26% 0.072 173)",
+          "oklch(38% 0.088 173)",
+          "oklch(49% 0.088 173)",
+          "oklch(61% 0.088 173)",
+          "oklch(72% 0.075 173)",
+          "oklch(84% 0.058 173)",
+          "oklch(95% 0.042 173)"
+        ]
+      },
+      "project-3": {
+        "role": "secondary",
+        "displayName": "Projeto 3, azul",
+        "canonical": "#86b6f5",
+        "tonalRamp": [
+          "oklch(15% 0.067 256)",
+          "oklch(26% 0.085 256)",
+          "oklch(38% 0.104 256)",
+          "oklch(49% 0.104 256)",
+          "oklch(61% 0.104 256)",
+          "oklch(72% 0.089 256)",
+          "oklch(84% 0.069 256)",
+          "oklch(95% 0.05 256)"
+        ]
+      },
+      "project-4": {
+        "role": "secondary",
+        "displayName": "Projeto 4, lilás",
+        "canonical": "#b79cf2",
+        "tonalRamp": [
+          "oklch(15% 0.079 298)",
+          "oklch(26% 0.101 298)",
+          "oklch(38% 0.124 298)",
+          "oklch(49% 0.124 298)",
+          "oklch(61% 0.124 298)",
+          "oklch(72% 0.105 298)",
+          "oklch(84% 0.081 298)",
+          "oklch(95% 0.06 298)"
+        ]
+      },
+      "project-5": {
+        "role": "secondary",
+        "displayName": "Projeto 5, rosa",
+        "canonical": "#e58fb1",
+        "tonalRamp": [
+          "oklch(15% 0.071 355)",
+          "oklch(26% 0.091 355)",
+          "oklch(38% 0.112 355)",
+          "oklch(49% 0.112 355)",
+          "oklch(61% 0.112 355)",
+          "oklch(72% 0.095 355)",
+          "oklch(84% 0.073 355)",
+          "oklch(95% 0.054 355)"
+        ]
+      },
+      "project-6": {
+        "role": "secondary",
+        "displayName": "Projeto 6, amarelo",
+        "canonical": "#d9cf7a",
+        "tonalRamp": [
+          "oklch(15% 0.069 103)",
+          "oklch(26% 0.087 103)",
+          "oklch(38% 0.107 103)",
+          "oklch(49% 0.107 103)",
+          "oklch(61% 0.107 103)",
+          "oklch(72% 0.091 103)",
+          "oklch(84% 0.07 103)",
+          "oklch(95% 0.051 103)"
+        ]
+      },
+      "project-7": {
+        "role": "secondary",
+        "displayName": "Projeto 7, verde",
+        "canonical": "#9ccc7c",
+        "tonalRamp": [
+          "oklch(15% 0.076 134)",
+          "oklch(26% 0.097 134)",
+          "oklch(38% 0.119 134)",
+          "oklch(49% 0.119 134)",
+          "oklch(61% 0.119 134)",
+          "oklch(72% 0.101 134)",
+          "oklch(84% 0.078 134)",
+          "oklch(95% 0.057 134)"
+        ]
+      },
+      "project-8": {
+        "role": "secondary",
+        "displayName": "Projeto 8, ciano",
+        "canonical": "#7cc7dc",
+        "tonalRamp": [
+          "oklch(15% 0.051 218)",
+          "oklch(26% 0.065 218)",
+          "oklch(38% 0.08 218)",
+          "oklch(49% 0.08 218)",
+          "oklch(61% 0.08 218)",
+          "oklch(72% 0.068 218)",
+          "oklch(84% 0.053 218)",
+          "oklch(95% 0.038 218)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "nome do produto na barra."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "títulos das colunas."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "título da ideia aberta, editável no detalhe."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "texto corrido, campos e avisos. Texto de coluna vazia para em 32ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "rótulos de campo e título da seção Descartadas, em caixa normal. O nome do projeto na linha usa o mesmo tamanho em peso 400."
+      },
+      "body-strong": {
+        "displayName": "Body forte",
+        "purpose": "título da ideia na linha e rótulo de botão; o botão primário sobe para 600."
+      },
+      "code": {
+        "displayName": "Código",
+        "purpose": "\"#14\", \"4\", \"1 de 4\". A tecla de atalho no botão usa 0.75rem."
+      }
+    },
+    "shadows": [
+      {
+        "name": "Contorno da linha aberta",
+        "value": "inset 0 0 0 1px var(--stroke)",
+        "purpose": "a ideia que está no detalhe."
+      },
+      {
+        "name": "Contorno da etapa escolhida",
+        "value": "0 0 0 1px var(--text)",
+        "purpose": "o segmento selecionado."
+      },
+      {
+        "name": "Marca de fim da coluna",
+        "value": "0 2px 0 var(--action)",
+        "purpose": "a ideia arrastada vai para o fim."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva única de painéis, foco de projeto e chegada de ideia."
+      },
+      {
+        "name": "state",
+        "value": "150ms",
+        "purpose": "Cor de botões e fundo de linhas."
+      },
+      {
+        "name": "focus-project",
+        "value": "180ms",
+        "purpose": "Texto das linhas ao focar um projeto."
+      },
+      {
+        "name": "composer-unfold",
+        "value": "200ms",
+        "purpose": "Formulário de nova ideia desenrola na vertical."
+      },
+      {
+        "name": "detail-expand",
+        "value": "220ms",
+        "purpose": "Detalhe alarga na horizontal acima de 1180px."
+      },
+      {
+        "name": "arrive",
+        "value": "1.6s",
+        "purpose": "Fundo #2b4a42 que se apaga em uma ideia recém-chegada."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "detail-overlay",
+        "value": "1180px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A ação principal da tela, com a tecla de atalho ao lado do rótulo.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Nova ideia <kbd>N</kbd></button>",
+      "css": ".ds-btn-primary { min-height: 36px; padding: 0 14px; border: 1px solid var(--stroke); border-radius: 3px; background: transparent; color: var(--text); font: 500 0.9375rem/1.45 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms; border-color: var(--action); background: var(--action); color: var(--on-action); font-weight: 600; } .ds-btn-primary:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-btn-primary:hover { border-color: var(--action-hover); background: var(--action-hover); } .ds-btn-primary:disabled { border-color: var(--seam); background: var(--control); color: var(--muted); font-weight: 500; cursor: not-allowed; } .ds-btn-primary kbd { margin-left: 8px; font: 400 0.75rem var(--mono); }"
+    },
+    {
+      "name": "Botão padrão",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Ações secundárias, como Criar e Recuperar ideia.",
+      "html": "<button type=\"button\" class=\"ds-btn\">Recuperar ideia</button>",
+      "css": ".ds-btn { min-height: 36px; padding: 0 14px; border: 1px solid var(--stroke); border-radius: 3px; background: transparent; color: var(--text); font: 500 0.9375rem/1.45 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms;  } .ds-btn:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-btn:hover { background: var(--control); } .ds-btn:active { background: var(--seam); }"
+    },
+    {
+      "name": "Botão discreto",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Fechar, Descartadas e ações de aviso.",
+      "html": "<button type=\"button\" class=\"ds-btn-quiet\">Fechar</button>",
+      "css": ".ds-btn-quiet { min-height: 36px; padding: 0 14px; border: 1px solid var(--stroke); border-radius: 3px; background: transparent; color: var(--text); font: 500 0.9375rem/1.45 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms; border-color: transparent; color: var(--muted); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-btn-quiet:is(:hover, [aria-pressed=\"true\"]) { background: var(--control); color: var(--text); } .ds-btn-quiet:active { background: var(--seam); }"
+    },
+    {
+      "name": "Botão de descartar",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Descarte reversível, isolado no pé do detalhe.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\">Descartar ideia</button>",
+      "css": ".ds-btn-danger { min-height: 36px; padding: 0 14px; border: 1px solid var(--stroke); border-radius: 3px; background: transparent; color: var(--text); font: 500 0.9375rem/1.45 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms; border-style: dashed; border-color: var(--danger); color: var(--danger); } .ds-btn-danger:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-btn-danger:is(:hover, :focus-visible) { border-style: solid; background: var(--danger); color: #2a0f0c; }"
+    },
+    {
+      "name": "Filtro de projetos",
+      "kind": "chip",
+      "refersTo": "project-filter-selected",
+      "description": "Foca um projeto; o selecionado ganha contorno na própria cor.",
+      "html": "<div class=\"ds-projects\" role=\"group\" aria-label=\"Focar em um projeto\"><button type=\"button\" class=\"ds-project\" aria-pressed=\"false\">Todos</button><button type=\"button\" class=\"ds-project\" style=\"--project: var(--project-1)\" aria-pressed=\"false\">Projeto A</button><button type=\"button\" class=\"ds-project\" style=\"--project: var(--project-3)\" aria-pressed=\"true\">Projeto B</button></div>",
+      "css": ".ds-projects { display: flex; align-items: center; gap: 4px; padding: 4px; background: var(--ground); } .ds-project { min-height: 36px; padding: 0 14px; border: 1px solid var(--stroke); border-radius: 3px; background: transparent; color: var(--text); font: 500 0.9375rem/1.45 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms; border-color: transparent; color: var(--project, var(--text)); } .ds-project:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-project:hover { background: var(--control); } .ds-project[aria-pressed=\"true\"] { border-color: currentColor; background: var(--control); }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Rótulo sempre visível acima do campo.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-ideia\">Ideia</label><input id=\"ds-ideia\" value=\"Uma ideia curta\"></div>",
+      "css": ".ds-field { display: grid; gap: 6px; } .ds-field label { color: var(--muted); font: 500 0.8125rem/1.45 var(--sans); } .ds-field input { width: 100%; box-sizing: border-box; min-height: 36px; padding: 7px 10px; border: 1px solid var(--stroke); border-radius: 3px; background: var(--ground); color: var(--text); font: 400 0.9375rem/1.45 var(--sans); caret-color: var(--action); } .ds-field input:hover { border-color: var(--muted); } .ds-field input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }"
+    },
+    {
+      "name": "Etapa em segmentos",
+      "kind": "input",
+      "refersTo": "segment-selected",
+      "description": "Escolha da etapa no detalhe da ideia.",
+      "html": "<div class=\"ds-segments\" role=\"radiogroup\" aria-label=\"Etapa\"><label><input type=\"radio\" name=\"ds-etapa\"><span>Ideias</span></label><label><input type=\"radio\" name=\"ds-etapa\" checked><span>A fazer</span></label><label><input type=\"radio\" name=\"ds-etapa\"><span>Fazendo</span></label><label><input type=\"radio\" name=\"ds-etapa\"><span>Feito</span></label></div>",
+      "css": ".ds-segments { display: grid; grid-template-columns: repeat(4, auto); border: 1px solid var(--stroke); border-radius: 3px; } .ds-segments label { position: relative; color: var(--text); font: 500 0.875rem/1.45 var(--sans); } .ds-segments label + label { border-left: 1px solid var(--stroke); } .ds-segments input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .ds-segments span { display: grid; place-items: center; min-height: 34px; padding: 0 8px; } .ds-segments label:hover span { background: var(--control); } .ds-segments input:checked + span { background: var(--lifted); box-shadow: 0 0 0 1px var(--text); font-weight: 600; } .ds-segments input:focus-visible + span { outline: 2px solid var(--action); outline-offset: 3px; }"
+    },
+    {
+      "name": "Linha de ideia",
+      "kind": "custom",
+      "refersTo": "idea-row",
+      "description": "A ideia no quadro, com foco de projeto: a primeira está acesa, a segunda recuada.",
+      "html": "<div class=\"ds-rows\"><a class=\"ds-idea ds-lit\" href=\"#8\"><span class=\"ds-idea-title\">Ideia do projeto em foco</span><span class=\"ds-idea-meta\"><span class=\"ds-idea-project\" style=\"color: var(--project-3)\">Projeto B</span><svg class=\"ds-idea-notes\" viewBox=\"0 0 16 16\" role=\"img\" aria-label=\"Tem notas\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h6\"/></svg><span class=\"ds-idea-id\">#8</span></span></a><a class=\"ds-idea ds-dimmed\" href=\"#7\"><span class=\"ds-idea-title\">Ideia de outro projeto</span><span class=\"ds-idea-meta\"><span class=\"ds-idea-project\" style=\"color: var(--project-1)\">Projeto A</span><span class=\"ds-idea-id\">#7</span></span></a></div>",
+      "css": ".ds-rows { background: var(--ground); font: 400 0.9375rem/1.45 var(--sans); } .ds-idea { display: grid; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--row-seam); color: var(--text); text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-idea.ds-lit { background: var(--raised); } .ds-lit .ds-idea-title { color: #fff; } .ds-idea:hover { background: var(--lifted); } .ds-idea:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; } .ds-idea[aria-current] { background: var(--lifted); box-shadow: inset 0 0 0 1px var(--stroke); } .ds-idea-title { overflow-wrap: anywhere; font-weight: 500; } .ds-idea-meta { display: flex; align-items: center; gap: 10px; font-size: 0.8125rem; } .ds-idea-notes { width: 14px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; color: var(--muted); } .ds-idea-id { margin-left: auto; color: var(--muted); font: 400 0.8125rem var(--mono); } .ds-dimmed :is(.ds-idea-title, .ds-idea-project, .ds-idea-id) { color: var(--receded) !important; }"
+    },
+    {
+      "name": "Abas de etapa",
+      "kind": "nav",
+      "description": "Troca de coluna em telas de até 900px.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Etapa mostrada\"><button type=\"button\" aria-pressed=\"false\">Ideias <span>4</span></button><button type=\"button\" aria-pressed=\"false\">A fazer <span>4</span></button><button type=\"button\" aria-pressed=\"true\">Fazendo <span>3</span></button><button type=\"button\" aria-pressed=\"false\">Feito <span>1</span></button></nav>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(4, auto); border-bottom: 1px solid var(--seam); background: var(--ground); } .ds-tabs button { min-height: 44px; padding: 0 6px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font: 500 0.9375rem/1.45 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms; } .ds-tabs button:hover { background: var(--control); } .ds-tabs button[aria-pressed=\"true\"] { border-bottom-color: var(--action); color: var(--text); } .ds-tabs button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-tabs span { color: var(--muted); font: 400 0.8125rem var(--mono); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Console de grafite",
+    "overview": "O Pauta parece um editor de código em tela cheia: painéis de altura inteira encostados uns nos outros, separados por emendas de um pixel, com linhas densas em vez de cartões soltos. A interface fica em grafite para que a cor tenha um trabalho só: dizer de qual projeto é cada ideia, como a cor de sintaxe diz o que é cada palavra.\n\nO sistema existe apenas em modo escuro. Isso é um compromisso do usuário, e o código o declara no esquema de cores do documento e na cor do navegador. A densidade vem do uso: uma pessoa, no computador, várias vezes por dia. O texto fala direto, em português do Brasil, com frases curtas.\n\nA assinatura é o foco de projeto. Focar acende as linhas daquele projeto e recua as outras, sem tirar nenhuma do lugar. O movimento segue a mesma contenção: painéis se abrem em um eixo só e as mudanças de estado duram entre 150ms e 220ms.",
+    "keyCharacteristics": [
+      "Só modo escuro, em quatro tons de grafite.",
+      "Painéis encostados e emendas de 1px, sem sombra difusa.",
+      "Oito cores de projeto, usadas no texto que nomeia o projeto.",
+      "Verde-água preenchido na ação primária.",
+      "Algarismos monoespaçados em códigos e contagens.",
+      "Cantos quase retos (3px) nos controles."
+    ],
+    "rules": [
+      {
+        "name": "Regra da Sintaxe",
+        "body": "Cor de projeto entra como cor do nome do projeto, nunca como fundo, faixa ou borda de linha. O nome está sempre escrito: a cor acelera o reconhecimento, mas não o carrega sozinha.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra do Preenchimento",
+        "body": "Verde-água preenchido é ação primária. O segundo projeto tem hoje o mesmo valor de cor, e o que separa os dois papéis é a forma: botão cheio de um lado, nome escrito do outro.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra do Degrau",
+        "body": "Fazendo é a única coluna um tom acima da base. É assim que o que está em andamento aparece antes do resto.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra do Algarismo",
+        "body": "Código de ideia, contagem e tecla de atalho são monoespaçados. Palavra de interface é sempre Hanken Grotesk.",
+        "section": "typography"
+      },
+      {
+        "name": "Regra da Caixa Normal",
+        "body": "Rótulos e títulos usam só a primeira maiúscula, sem caixa alta e sem espaçamento aberto.",
+        "section": "typography"
+      },
+      {
+        "name": "Regra do Lugar Fixo",
+        "body": "Focar um projeto nunca reordena nem esconde linhas. Só a luz muda, e a contagem passa a dizer \"1 de 4\".",
+        "section": "layout"
+      },
+      {
+        "name": "Regra da Emenda",
+        "body": "Painéis se encostam e uma linha de 1px os separa. Um painel novo ganha emenda e tom, não margem e sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do manter toda superfície em modo escuro e escolher o tom entre os quatro grafites existentes.",
+      "Do separar painéis com emenda de 1px e, se for preciso destacar, um tom de diferença.",
+      "Do escrever o nome do projeto junto da cor, sempre.",
+      "Do mostrar o anel de foco verde-água de 2px em todo controle.",
+      "Do usar JetBrains Mono em códigos, contagens e teclas de atalho.",
+      "Do levar controles a 44px de altura até 900px.",
+      "Do isolar o descarte das outras ações e oferecer a recuperação."
+    ],
+    "donts": [
+      "Don't criar tema claro. O modo escuro único é pedido do usuário.",
+      "Don't transformar ideias em cartões soltos e arredondados; elas são linhas encostadas.",
+      "Don't usar sombra desfocada para dar profundidade. Linhas nítidas de estado, sem desfoque, fazem parte do sistema.",
+      "Don't usar cor de projeto para indicar etapa, urgência ou estado.",
+      "Don't esconder ou reordenar ideias ao focar um projeto.",
+      "Don't usar o contorno tracejado fora do descarte."
+    ]
+  }
+}
