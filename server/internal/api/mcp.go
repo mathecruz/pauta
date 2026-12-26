@@ -10,47 +10,47 @@ import (
 	"github.com/mathecruz/pauta/server/internal/board"
 )
 
-const mcpInstructions = `Pauta, o kanban de ideias dos projetos do usuário (Platformoon, Tallyo, Rente, Tastigo e outros que ele criar).
+const mcpInstructions = `Pauta is the kanban of ideas for the user's own projects (Platformoon, Tallyo, Rente, Tastigo and any others they create). The user reads the board in Brazilian Portuguese: write titles and notes in the language they use with you.
 
-Quando o usuário pedir para anotar uma ideia, use add_ideas: título curto que se entenda sozinho, detalhes em notes. Se não der para saber o projeto pela conversa, pergunte. Só anote o que ele pediu.
-Etapas: ideias, a-fazer, fazendo, feito. Ideia nova entra em ideias, a não ser que ele diga outra etapa.
-Antes de mudar uma ideia citada por nome, ache o id com list_ideas; se mais de uma combinar, pergunte qual é.
-Descartar não apaga: restore_idea traz de volta.
-Issues de open source ficam no Kingfisher (kf), não aqui.`
+When the user asks to note an idea, use add_ideas: a short title that makes sense on its own, with details in notes. If the conversation does not tell which project it belongs to, ask. Only note what they asked for.
+Stages, with the name shown on screen: ideas (Ideias), todo (A fazer), doing (Fazendo), done (Feito). A new idea goes to ideas unless they name another stage.
+Before changing an idea they mention by name, find its id with list_ideas; if more than one matches, ask which.
+Discarding does not delete: restore_idea brings the idea back.
+Open source issues belong in Kingfisher (kf), not here.`
 
 type noInput struct{}
 
 type listInput struct {
-	Project   string      `json:"project,omitempty" jsonschema:"só deste projeto (chave ou nome)"`
-	Stage     board.Stage `json:"stage,omitempty" jsonschema:"só desta etapa: ideias, a-fazer, fazendo ou feito"`
-	Text      string      `json:"text,omitempty" jsonschema:"palavras que aparecem no título ou nas notas"`
-	Discarded bool        `json:"discarded,omitempty" jsonschema:"true lista só as descartadas"`
+	Project   string      `json:"project,omitempty" jsonschema:"only this project (key or name)"`
+	Stage     board.Stage `json:"stage,omitempty" jsonschema:"only this stage: ideas, todo, doing or done"`
+	Text      string      `json:"text,omitempty" jsonschema:"words found in the title or notes"`
+	Discarded bool        `json:"discarded,omitempty" jsonschema:"true lists only discarded ideas"`
 }
 
 type addInput struct {
-	Ideas []board.NewIdea `json:"ideas" jsonschema:"uma ou mais ideias; ou entram todas, ou nenhuma"`
+	Ideas []board.NewIdea `json:"ideas" jsonschema:"one or more ideas; either all are added or none"`
 }
 
 type updateInput struct {
-	ID      int     `json:"id" jsonschema:"número da ideia"`
-	Title   *string `json:"title,omitempty" jsonschema:"título novo"`
-	Notes   *string `json:"notes,omitempty" jsonschema:"substitui as notas inteiras"`
-	Project *string `json:"project,omitempty" jsonschema:"chave ou nome do outro projeto"`
+	ID      int     `json:"id" jsonschema:"idea number"`
+	Title   *string `json:"title,omitempty" jsonschema:"new title"`
+	Notes   *string `json:"notes,omitempty" jsonschema:"replaces the whole notes"`
+	Project *string `json:"project,omitempty" jsonschema:"key or name of the other project"`
 }
 
 type moveInput struct {
-	ID     int         `json:"id" jsonschema:"número da ideia"`
-	Stage  board.Stage `json:"stage" jsonschema:"ideias, a-fazer, fazendo ou feito"`
-	Before int         `json:"before,omitempty" jsonschema:"põe antes desta ideia, que já está na etapa; sem before nem last, vai para o topo"`
-	Last   bool        `json:"last,omitempty" jsonschema:"põe no fim da etapa"`
+	ID     int         `json:"id" jsonschema:"idea number"`
+	Stage  board.Stage `json:"stage" jsonschema:"ideas, todo, doing or done"`
+	Before int         `json:"before,omitempty" jsonschema:"places it before this idea, already in that stage; without before or last it goes to the top"`
+	Last   bool        `json:"last,omitempty" jsonschema:"places it at the end of the stage"`
 }
 
 type idInput struct {
-	ID int `json:"id" jsonschema:"número da ideia"`
+	ID int `json:"id" jsonschema:"idea number"`
 }
 
 type projectInput struct {
-	Name string `json:"name" jsonschema:"nome do projeto"`
+	Name string `json:"name" jsonschema:"project name"`
 }
 
 type ideasOutput struct {
@@ -68,45 +68,45 @@ type projectsOutput struct {
 func (s *server) mcpHandler() http.Handler {
 	srv := mcp.NewServer(&mcp.Implementation{Name: "pauta", Version: "1"}, &mcp.ServerOptions{Instructions: mcpInstructions})
 
-	mcp.AddTool(srv, &mcp.Tool{Name: "list_ideas", Description: "Lista as ideias na ordem do quadro, com filtros opcionais.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
+	mcp.AddTool(srv, &mcp.Tool{Name: "list_ideas", Description: "Lists ideas in board order, with optional filters.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
 		func(_ context.Context, _ *mcp.CallToolRequest, in listInput) (*mcp.CallToolResult, ideasOutput, error) {
 			ideas, err := list(s.store.Snapshot(), in)
 			return nil, ideasOutput{ideas}, err
 		})
-	mcp.AddTool(srv, &mcp.Tool{Name: "list_projects", Description: "Lista os projetos.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
+	mcp.AddTool(srv, &mcp.Tool{Name: "list_projects", Description: "Lists the projects.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
 		func(context.Context, *mcp.CallToolRequest, noInput) (*mcp.CallToolResult, projectsOutput, error) {
 			return nil, projectsOutput{s.store.Snapshot().Projects}, nil
 		})
-	mcp.AddTool(srv, &mcp.Tool{Name: "add_ideas", Description: "Anota uma ou mais ideias no quadro."},
+	mcp.AddTool(srv, &mcp.Tool{Name: "add_ideas", Description: "Adds one or more ideas to the board."},
 		func(_ context.Context, _ *mcp.CallToolRequest, in addInput) (*mcp.CallToolResult, ideasOutput, error) {
 			ideas, err := s.addAll(in.Ideas)
 			return nil, ideasOutput{ideas}, err
 		})
-	mcp.AddTool(srv, &mcp.Tool{Name: "update_idea", Description: "Muda título, notas ou projeto. Só os campos enviados mudam."},
+	mcp.AddTool(srv, &mcp.Tool{Name: "update_idea", Description: "Changes title, notes or project. Only the fields sent change."},
 		func(_ context.Context, _ *mcp.CallToolRequest, in updateInput) (*mcp.CallToolResult, ideaOutput, error) {
 			return s.patch(in.ID, board.Patch{Title: in.Title, Notes: in.Notes, Project: in.Project})
 		})
-	mcp.AddTool(srv, &mcp.Tool{Name: "move_idea", Description: "Move uma ideia para uma etapa ou muda sua posição."},
+	mcp.AddTool(srv, &mcp.Tool{Name: "move_idea", Description: "Moves an idea to a stage or changes its position."},
 		func(_ context.Context, _ *mcp.CallToolRequest, in moveInput) (*mcp.CallToolResult, ideaOutput, error) {
 			it, err := s.idea(func(b *board.Board) (board.Idea, error) {
 				return b.Move(in.ID, board.Move{Stage: in.Stage, Before: in.Before, Last: in.Last}, s.now())
 			})
 			return nil, ideaOutput{it}, err
 		})
-	mcp.AddTool(srv, &mcp.Tool{Name: "discard_idea", Description: "Descarta uma ideia: ela sai do quadro, mas pode ser recuperada."},
+	mcp.AddTool(srv, &mcp.Tool{Name: "discard_idea", Description: "Discards an idea: it leaves the board but can be restored."},
 		func(_ context.Context, _ *mcp.CallToolRequest, in idInput) (*mcp.CallToolResult, ideaOutput, error) {
 			return s.patch(in.ID, board.Patch{Discarded: new(true)})
 		})
-	mcp.AddTool(srv, &mcp.Tool{Name: "restore_idea", Description: "Traz de volta uma ideia descartada."},
+	mcp.AddTool(srv, &mcp.Tool{Name: "restore_idea", Description: "Restores a discarded idea."},
 		func(_ context.Context, _ *mcp.CallToolRequest, in idInput) (*mcp.CallToolResult, ideaOutput, error) {
 			return s.patch(in.ID, board.Patch{Discarded: new(false)})
 		})
-	mcp.AddTool(srv, &mcp.Tool{Name: "add_project", Description: "Cria um projeto."},
+	mcp.AddTool(srv, &mcp.Tool{Name: "add_project", Description: "Creates a project."},
 		func(_ context.Context, _ *mcp.CallToolRequest, in projectInput) (*mcp.CallToolResult, projectsOutput, error) {
 			err := s.store.Change(func(b *board.Board) error { _, err := b.AddProject(in.Name); return err })
 			return nil, projectsOutput{s.store.Snapshot().Projects}, err
 		})
-	mcp.AddTool(srv, &mcp.Tool{Name: "remove_project", Description: "Remove um projeto que não tem nenhuma ideia."},
+	mcp.AddTool(srv, &mcp.Tool{Name: "remove_project", Description: "Removes a project that has no ideas."},
 		func(_ context.Context, _ *mcp.CallToolRequest, in projectInput) (*mcp.CallToolResult, projectsOutput, error) {
 			err := s.store.Change(func(b *board.Board) error { return b.RemoveProject(in.Name) })
 			return nil, projectsOutput{s.store.Snapshot().Projects}, err

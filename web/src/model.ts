@@ -1,10 +1,10 @@
 import type { Board, Idea, Move, Stage } from "./api";
 
 export const STAGES: { key: Stage; name: string; empty: string }[] = [
-  { key: "ideias", name: "Ideias", empty: "Anote a primeira ideia com a tecla N, ou peça ao Claude." },
-  { key: "a-fazer", name: "A fazer", empty: "Arraste para cá o que você decidiu fazer." },
-  { key: "fazendo", name: "Fazendo", empty: "Nada em andamento." },
-  { key: "feito", name: "Feito", empty: "O que você terminar fica aqui." },
+  { key: "ideas", name: "Ideias", empty: "Anote a primeira ideia com a tecla N, ou peça ao Claude." },
+  { key: "todo", name: "A fazer", empty: "Arraste para cá o que você decidiu fazer." },
+  { key: "doing", name: "Fazendo", empty: "Nada em andamento." },
+  { key: "done", name: "Feito", empty: "O que você terminar fica aqui." },
 ];
 
 const COLORS = 8;

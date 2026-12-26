@@ -29,8 +29,8 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	port := flag.Int("port", 8790, "porta em 127.0.0.1")
-	data := flag.String("data", filepath.Join(home, ".pauta", "pauta.json"), "arquivo de dados")
+	port := flag.Int("port", 8790, "port on 127.0.0.1")
+	data := flag.String("data", filepath.Join(home, ".pauta", "pauta.json"), "data file")
 	flag.Parse()
 
 	// The port is taken before the file is read, so two servers on the default
@@ -47,6 +47,6 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	log.Printf("Pauta em http://localhost:%d (MCP em /mcp), dados em %s", *port, *data)
+	log.Printf("Pauta at http://localhost:%d (MCP at /mcp), data in %s", *port, *data)
 	return http.Serve(ln, api.NewHandler(store, static, time.Now))
 }

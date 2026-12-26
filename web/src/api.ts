@@ -1,4 +1,4 @@
-export type Stage = "ideias" | "a-fazer" | "fazendo" | "feito";
+export type Stage = "ideas" | "todo" | "doing" | "done";
 
 export interface Project {
   key: string;

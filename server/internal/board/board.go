@@ -17,10 +17,10 @@ type Stage string
 
 // The columns, in board order.
 const (
-	StageIdeas Stage = "ideias"
-	StageTodo  Stage = "a-fazer"
-	StageDoing Stage = "fazendo"
-	StageDone  Stage = "feito"
+	StageIdeas Stage = "ideas"
+	StageTodo  Stage = "todo"
+	StageDoing Stage = "doing"
+	StageDone  Stage = "done"
 )
 
 // Stages lists the columns in board order.
@@ -66,10 +66,10 @@ func invalid(format string, args ...any) error { return InvalidError{fmt.Sprintf
 
 // NewIdea is the input of Add. An empty Stage means StageIdeas.
 type NewIdea struct {
-	Title   string `json:"title" jsonschema:"título curto da ideia"`
-	Project string `json:"project" jsonschema:"chave ou nome do projeto"`
-	Notes   string `json:"notes,omitempty" jsonschema:"detalhes, contexto ou links"`
-	Stage   Stage  `json:"stage,omitempty" jsonschema:"ideias (padrão), a-fazer, fazendo ou feito"`
+	Title   string `json:"title" jsonschema:"short title of the idea"`
+	Project string `json:"project" jsonschema:"project key or name"`
+	Notes   string `json:"notes,omitempty" jsonschema:"details, context or links"`
+	Stage   Stage  `json:"stage,omitempty" jsonschema:"ideas (default), todo, doing or done"`
 }
 
 // Patch changes the fields that are not nil.
@@ -107,21 +107,21 @@ func (b *Board) Validate() error {
 	projects := map[string]bool{}
 	for _, p := range b.Projects {
 		if p.Key == "" || projects[p.Key] {
-			return fmt.Errorf("projeto vazio ou repetido: %q", p.Key)
+			return fmt.Errorf("empty or duplicate project: %q", p.Key)
 		}
 		projects[p.Key] = true
 	}
 	ids := map[int]bool{}
 	for _, it := range b.Ideas {
 		if it.ID <= 0 || it.ID >= b.NextID || ids[it.ID] {
-			return fmt.Errorf("id inválido ou repetido: %d", it.ID)
+			return fmt.Errorf("invalid or duplicate id: %d", it.ID)
 		}
 		ids[it.ID] = true
 		if !projects[it.Project] {
-			return fmt.Errorf("ideia %d: projeto desconhecido %q", it.ID, it.Project)
+			return fmt.Errorf("idea %d: unknown project %q", it.ID, it.Project)
 		}
 		if !slices.Contains(Stages, it.Stage) {
-			return fmt.Errorf("ideia %d: etapa desconhecida %q", it.ID, it.Stage)
+			return fmt.Errorf("idea %d: unknown stage %q", it.ID, it.Stage)
 		}
 	}
 	return nil
@@ -221,14 +221,14 @@ func (b *Board) Move(id int, m Move, now time.Time) (Idea, error) {
 		return Idea{}, err
 	}
 	if m.Before != 0 && m.Last {
-		return Idea{}, invalid("use before ou last, não os dois")
+		return Idea{}, invalid("use before or last, not both")
 	}
 	it := b.Ideas[i]
 	if it.Discarded {
 		return Idea{}, invalid("a ideia #%d está descartada; recupere antes de mover", id)
 	}
 	if m.Before == id {
-		return Idea{}, invalid("before não pode ser a própria ideia")
+		return Idea{}, invalid("before cannot be the idea itself")
 	}
 	if m.Before != 0 {
 		target, err := b.Idea(m.Before)
@@ -236,7 +236,7 @@ func (b *Board) Move(id int, m Move, now time.Time) (Idea, error) {
 			return Idea{}, err
 		}
 		if target.Stage != m.Stage {
-			return Idea{}, invalid("a ideia #%d não está em %q", m.Before, m.Stage)
+			return Idea{}, invalid("idea #%d is not in %q", m.Before, m.Stage)
 		}
 	}
 	if it.Stage != m.Stage {
@@ -297,7 +297,7 @@ func (b *Board) index(id int) (int, error) {
 
 func checkStage(s Stage) error {
 	if !slices.Contains(Stages, s) {
-		return invalid("etapa %q não existe; use ideias, a-fazer, fazendo ou feito", s)
+		return invalid("unknown stage %q; use ideas, todo, doing or done", s)
 	}
 	return nil
 }

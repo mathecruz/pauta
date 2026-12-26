@@ -37,9 +37,9 @@ export function Detail({ idea, board, onPatch, onMove, onClose }: Props) {
         </div>
 
         <div class="field">
-          <label for="titulo">Ideia</label>
+          <label for="idea-title">Ideia</label>
           <textarea
-            id="titulo"
+            id="idea-title"
             class="title-field"
             rows={2}
             maxLength={200}
@@ -55,7 +55,7 @@ export function Detail({ idea, board, onPatch, onMove, onClose }: Props) {
           <div class="segments">
             {STAGES.map((s) => (
               <label key={s.key}>
-                <input type="radio" name="etapa" value={s.key} checked={idea.stage === s.key} onChange={() => onMove(s.key)} />
+                <input type="radio" name="stage" value={s.key} checked={idea.stage === s.key} onChange={() => onMove(s.key)} />
                 <span>{s.name}</span>
               </label>
             ))}
@@ -63,15 +63,15 @@ export function Detail({ idea, board, onPatch, onMove, onClose }: Props) {
         </fieldset>
 
         <div class="field">
-          <label for="projeto">Projeto</label>
-          <select id="projeto" value={idea.project} style={{ color: projectColor(board, idea.project) }} onChange={(e) => void onPatch({ project: e.currentTarget.value })}>
+          <label for="idea-project">Projeto</label>
+          <select id="idea-project" value={idea.project} style={{ color: projectColor(board, idea.project) }} onChange={(e) => void onPatch({ project: e.currentTarget.value })}>
             {board.projects.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}
           </select>
         </div>
 
         <div class="field">
-          <label for="notas">Notas</label>
-          <textarea id="notas" rows={10} value={notes.value} onInput={(e) => notes.set(e.currentTarget.value)} onBlur={() => void notes.save()} />
+          <label for="idea-notes">Notas</label>
+          <textarea id="idea-notes" rows={10} value={notes.value} onInput={(e) => notes.set(e.currentTarget.value)} onBlur={() => void notes.save()} />
         </div>
 
         <p class="dates">

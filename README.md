@@ -1,46 +1,48 @@
 # Pauta
 
-Kanban local para as ideias dos meus projetos (Platformoon, Tallyo, Rente, Tastigo), usado pela tela ou conversando com o Claude.
+A local kanban for the ideas of my own projects (Platformoon, Tallyo, Rente, Tastigo), used from the web page or by talking to Claude. The interface is in Brazilian Portuguese.
 
-## Rodar
+## Running
 
-Requer Go 1.27 e Node 24.
+Requires Go 1.27 and Node 24.
 
 ```sh
 make run
 ```
 
-Compila, sobe o servidor e abre `http://localhost:8790` no navegador. Ctrl+C encerra. O binário `bin/pauta` já leva a tela dentro. Os dados ficam em `~/.pauta/pauta.json`; `-data` e `-port` mudam o arquivo e a porta.
+It builds, starts the server and opens `http://localhost:8790` in the browser. Ctrl+C stops it. The `bin/pauta` binary has the web page inside.
 
-| Alvo | O que faz |
+| Target | What it does |
 |---|---|
-| `make run` | Compila, sobe e abre o navegador |
-| `make dev` | Servidor em `:8790` e Vite em `:5174` |
-| `make build` | Gera `bin/pauta` |
-| `make test` | Testes do Go e da tela |
+| `make run` | Builds, starts and opens the browser |
+| `make dev` | Server on `:8790` and Vite on `:5174` |
+| `make build` | Builds `bin/pauta` |
+| `make test` | Go and web tests |
 
-`make dev` usa os mesmos dados de `~/.pauta`.
+Your ideas live in `~/.pauta/pauta.json`, outside the repository. `make dev` and `make run` share that file and port 8790, so run one at a time. The binary accepts `-data` and `-port` to change them.
 
-## Conectar o Claude
+## Connecting Claude
 
-Com o Pauta rodando:
+With Pauta running:
 
 ```sh
 claude mcp add --transport http --scope user pauta http://127.0.0.1:8790/mcp
 ```
 
-Dentro desta pasta não precisa: o `.mcp.json` já registra o servidor. Depois é só pedir:
+Inside this folder that is not needed: `.mcp.json` already registers the server. Then just ask:
 
-- "Anota no Tallyo: ler recibo por foto"
-- "O que está em andamento?"
-- "Passa a ideia 12 para fazendo"
+- "Add to Tallyo: read receipts from a photo"
+- "What is in progress?"
+- "Move idea 12 to doing"
 
-Ferramentas: `list_ideas`, `list_projects`, `add_ideas`, `update_idea`, `move_idea`, `discard_idea`, `restore_idea`, `add_project`, `remove_project`.
+Tools: `list_ideas`, `list_projects`, `add_ideas`, `update_idea`, `move_idea`, `discard_idea`, `restore_idea`, `add_project`, `remove_project`.
 
-## Teclado
+The stages are `ideas`, `todo`, `doing` and `done`, shown as Ideias, A fazer, Fazendo and Feito.
 
-- `N`: nova ideia
-- `Alt` + setas, com uma ideia em foco: muda de etapa ou de posição
-- `Esc`: fecha o painel
+## Keyboard
 
-Descartar não apaga: a ideia fica em "Descartadas" e pode ser recuperada.
+- `N`: new idea
+- `Alt` + arrows, with an idea focused: changes its stage or position
+- `Esc`: closes the panel
+
+Discarding does not delete: the idea stays under "Descartadas" and can be restored.

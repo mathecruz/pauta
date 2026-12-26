@@ -8,47 +8,47 @@ web
 
 ## Stack
 
-Go (servidor HTTP, MCP e arquivo local) + Preact e TypeScript (Vite), embutidos em um binário só. Escolha do usuário, igual ao Kingfisher. Roda apenas na máquina do usuário.
+Go (HTTP server, MCP and local file) + Preact and TypeScript (Vite), embedded in a single binary. Chosen by the user, same as Kingfisher. Runs only on the user's machine.
 
 ## Users
 
-Uma única pessoa, que desenvolve e mantém vários projetos próprios ao mesmo tempo, usando principalmente no computador.
+A single person who builds and maintains several projects of their own at the same time, mostly on a computer.
 
 ## Product Purpose
 
-O Pauta reúne em um quadro as ideias dos projetos Platformoon, Tallyo, Rente e Tastigo. Dá certo quando nenhuma ideia se perde e a pessoa sabe, olhando uma tela, o que está em andamento em cada projeto.
+Pauta gathers the ideas of the Platformoon, Tallyo, Rente and Tastigo projects on one board. It works when no idea gets lost and the person can tell from one screen what is in progress in each project.
 
 ## Positioning
 
-Um quadro só para todos os projetos pessoais, alimentado tanto pela tela quanto conversando com o Claude por MCP.
+One board for all personal projects, fed both from the screen and by talking to Claude over MCP.
 
 ## Operating Context
 
-- Ideias surgem no meio de conversas com o Claude Code e são anotadas ali mesmo, pelo MCP; a tela mostra a mudança na hora.
-- Issues de open source continuam no Kingfisher. O Pauta é para ideias dos projetos próprios.
+- Ideas come up in the middle of conversations with Claude Code and are noted right there, over MCP; the screen shows the change immediately.
+- Open source issues stay in Kingfisher. Pauta is for ideas about the user's own projects.
 
 ## Capabilities and Constraints
 
-- Quadro kanban com quatro colunas fixas: Ideias, A fazer, Fazendo, Feito.
-- Todos os projetos no mesmo quadro, com filtro para focar em um.
-- Projetos iniciais: Platformoon, Tallyo, Rente e Tastigo. Outros podem ser criados.
-- Servidor MCP local para criar, consultar, mudar, mover, descartar e recuperar ideias.
-- Descartar é reversível; não há exclusão definitiva de ideias.
-- Dados em arquivo local, sem conta nem serviço externo.
-- Interface em português do Brasil.
-- Em aberto: o nome "Pauta" é provisório, escolhido pelo assistente; o que são Platformoon e Tastigo não está documentado.
+- Kanban board with four fixed columns, shown as Ideias, A fazer, Fazendo and Feito (`ideas`, `todo`, `doing` and `done` in the code).
+- All projects on the same board, with a filter to focus on one.
+- Initial projects: Platformoon, Tallyo, Rente and Tastigo. Others can be created.
+- Local MCP server to create, look up, change, move, discard and restore ideas.
+- Discarding is reversible; ideas are never permanently deleted.
+- Data in a local file, with no account or external service. The file never goes to the repository.
+- Interface in Brazilian Portuguese; code, README and this document in English.
+- Open: the name "Pauta" is provisional, picked by the assistant; what Platformoon and Tastigo are is not documented.
 
 ## Brand Commitments
 
-- Só modo escuro (pedido do usuário). Não há tema claro.
+- Dark mode only (user request). There is no light theme.
 
 ## Evidence on Hand
 
-Não há ideias reais registradas. O quadro começa vazio; exemplos usados em testes não podem ir para os dados do usuário.
+There are no real ideas on record. The board starts empty; examples used in tests must not go into the user's data.
 
 ## Product Principles
 
-1. Anotar uma ideia custa segundos, na tela ou na conversa.
-2. O projeto de cada ideia se reconhece sem abrir a ideia.
-3. O que está em andamento aparece antes do que está guardado.
-4. Tela e MCP fazem as mesmas coisas, com as mesmas regras.
+1. Noting an idea takes seconds, on screen or in conversation.
+2. An idea's project is recognizable without opening the idea.
+3. What is in progress comes before what is stored.
+4. The screen and MCP do the same things, under the same rules.

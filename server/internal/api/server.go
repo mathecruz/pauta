@@ -43,7 +43,7 @@ func NewHandler(store *board.Store, static fs.FS, now func() time.Time) http.Han
 	mux.HandleFunc("POST /api/projects", s.addProject)
 	mux.HandleFunc("DELETE /api/projects/{key}", s.removeProject)
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, _ *http.Request) {
-		writeJSON(w, http.StatusNotFound, map[string]string{"error": "rota não encontrada"})
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "route not found"})
 	})
 	mux.Handle("/mcp", s.mcpHandler())
 	mux.Handle("/", http.FileServerFS(static))
@@ -145,13 +145,13 @@ func (s *server) events(w http.ResponseWriter, r *http.Request) {
 func readJSON(w http.ResponseWriter, r *http.Request, v any) bool {
 	mt, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
 	if err != nil || mt != "application/json" {
-		writeJSON(w, http.StatusUnsupportedMediaType, map[string]string{"error": "Content-Type deve ser application/json"})
+		writeJSON(w, http.StatusUnsupportedMediaType, map[string]string{"error": "Content-Type must be application/json"})
 		return false
 	}
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBody))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(v); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "JSON inválido: " + err.Error()})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid JSON: " + err.Error()})
 		return false
 	}
 	return true
@@ -179,7 +179,7 @@ func localOnly(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
 		if !isLocalHost(r.Host) || (origin != "" && !isLocalOrigin(origin)) {
-			writeJSON(w, http.StatusForbidden, map[string]string{"error": "acesso só a partir desta máquina"})
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "only this machine may access the board"})
 			return
 		}
 		h.ServeHTTP(w, r)

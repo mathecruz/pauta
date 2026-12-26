@@ -40,18 +40,18 @@ export function Composer({ board, project, onAdd, onClose }: Props) {
   return (
     <form class="composer" aria-label="Nova ideia" onSubmit={submit} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}>
       <div class="field grow">
-        <label for="nova-titulo">Ideia</label>
-        <input id="nova-titulo" ref={titleField} value={title} maxLength={200} autocomplete="off" onInput={(e) => setTitle(e.currentTarget.value)} />
+        <label for="new-title">Ideia</label>
+        <input id="new-title" ref={titleField} value={title} maxLength={200} autocomplete="off" onInput={(e) => setTitle(e.currentTarget.value)} />
       </div>
       <div class="field">
-        <label for="nova-projeto">Projeto</label>
-        <select id="nova-projeto" value={target?.key} style={{ color: target && projectColor(board, target.key) }} onChange={(e) => setChosen(e.currentTarget.value)}>
+        <label for="new-idea-project">Projeto</label>
+        <select id="new-idea-project" value={target?.key} style={{ color: target && projectColor(board, target.key) }} onChange={(e) => setChosen(e.currentTarget.value)}>
           {projects.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}
         </select>
       </div>
       <div class="field grow">
-        <label for="nova-notas">Notas (opcional)</label>
-        <textarea id="nova-notas" rows={1} value={notes} onInput={(e) => setNotes(e.currentTarget.value)} />
+        <label for="new-notes">Notas (opcional)</label>
+        <textarea id="new-notes" rows={1} value={notes} onInput={(e) => setNotes(e.currentTarget.value)} />
       </div>
       <div class="actions">
         <button type="submit" class="primary" disabled={!title.trim() || !target || saving}>Anotar</button>

@@ -73,18 +73,18 @@ export function App() {
     const before = known.current;
     known.current = new Set(board.ideas.map((it) => it.id));
     if (before) setArrived(new Set(board.ideas.filter((it) => !before.has(it.id)).map((it) => it.id)));
-    setStageShown((cur) => cur ?? (column(board, "fazendo").length ? "fazendo" : "ideias"));
+    setStageShown((cur) => cur ?? (column(board, "doing").length ? "doing" : "ideas"));
   }, [board]);
 
   useEffect(() => { if (openStage) setStageShown(openStage); }, [openStage]);
 
   function openComposer() {
     flushSync(() => setComposing(true));
-    document.getElementById("nova-titulo")?.focus();
+    document.getElementById("new-title")?.focus();
   }
 
   function closeDetail() {
-    const row = document.getElementById(`ideia-${openId}`);
+    const row = document.getElementById(`idea-${openId}`);
     history.replaceState(null, "", location.pathname);
     setOpenId(null);
     row?.focus();
@@ -99,7 +99,7 @@ export function App() {
     if (!to) return;
     const res = await run(api.move(idea.id, to));
     if (res) setStageShown(to.stage);
-    requestAnimationFrame(() => document.getElementById(`ideia-${idea.id}`)?.focus());
+    requestAnimationFrame(() => document.getElementById(`idea-${idea.id}`)?.focus());
   }
 
   function onRowKey(e: KeyboardEvent, idea: Idea) {
@@ -165,7 +165,7 @@ export function App() {
         }}
         onDragEnd={() => { setDragged(null); setDrop(null); }}
       >
-        <a id={`ideia-${it.id}`} href={`#${it.id}`} draggable={false} aria-current={it.id === openId ? "true" : undefined} onKeyDown={(e) => onRowKey(e, it)}>
+        <a id={`idea-${it.id}`} href={`#${it.id}`} draggable={false} aria-current={it.id === openId ? "true" : undefined} onKeyDown={(e) => onRowKey(e, it)}>
           <span class="idea-title">{it.title}</span>
           <span class="idea-meta">
             <span class="project-name" style={{ color: projectColor(board, it.project) }}>{project.name}</span>
@@ -208,7 +208,7 @@ export function App() {
           project={focused?.key}
           onAdd={async (idea) => {
             const res = await run(api.add(idea));
-            if (res) setStageShown("ideias");
+            if (res) setStageShown("ideas");
             return res;
           }}
           onClose={closeComposer}
@@ -246,12 +246,12 @@ export function App() {
                 key={s.key}
                 class={`stage ${s.key}`}
                 data-shown={stageShown === s.key ? "" : undefined}
-                aria-labelledby={`etapa-${s.key}`}
+                aria-labelledby={`stage-${s.key}`}
                 onDragOver={(e) => onDragOver(e, s.key)}
                 onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDrop(null); }}
                 onDrop={(e) => onDrop(e, s.key)}
               >
-                <h2 id={`etapa-${s.key}`}>
+                <h2 id={`stage-${s.key}`}>
                   {s.name} <span class="count">{countOf(s.key)}</span>
                 </h2>
                 <div class="stage-scroll" data-drop-last={drop?.stage === s.key && drop.before === null ? "" : undefined}>

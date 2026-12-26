@@ -63,9 +63,9 @@ func TestMCP(t *testing.T) {
 	}
 
 	id := added.Ideas[1].ID
-	call(t, c, "move_idea", map[string]any{"id": id, "stage": "fazendo"}, nil)
+	call(t, c, "move_idea", map[string]any{"id": id, "stage": "doing"}, nil)
 	var found ideasOutput
-	call(t, c, "list_ideas", map[string]any{"stage": "fazendo", "text": "ANO"}, &found)
+	call(t, c, "list_ideas", map[string]any{"stage": "doing", "text": "ANO"}, &found)
 	if len(found.Ideas) != 1 || found.Ideas[0].ID != id {
 		t.Errorf("found %+v", found)
 	}
