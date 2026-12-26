@@ -1,3 +1,5 @@
+<img src="web/public/favicon.svg" alt="Pauta logo" width="96" height="96">
+
 # Pauta
 
 A local kanban for the ideas of my own projects (Platformoon, Tallyo, Rente, Tastigo), used from the web page or by talking to Claude. The interface is in Brazilian Portuguese.
