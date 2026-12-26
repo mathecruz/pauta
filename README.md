@@ -46,3 +46,7 @@ The stages are `ideas`, `todo`, `doing` and `done`, shown as Ideias, A fazer, Fa
 - `Esc`: closes the panel
 
 Discarding does not delete: the idea stays under "Descartadas" and can be restored.
+
+## License
+
+[MIT](LICENSE). The bundled fonts, [Hanken Grotesk](web/public/fonts/hanken-grotesk-OFL.txt) and [JetBrains Mono](web/public/fonts/jetbrains-mono-OFL.txt), are under the SIL Open Font License 1.1.
